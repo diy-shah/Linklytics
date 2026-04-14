@@ -7,7 +7,7 @@ import "react-datepicker/dist/react-datepicker.css";
 export default function Home() {
   const [url, setUrl] = useState("");
   const [expiry, setExpiry] = useState<Date | null>(null);
-    const [shortUrl, setShortUrl] = useState("");
+  const [shortUrl, setShortUrl] = useState("");
   const [links, setLinks] = useState<any[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -48,7 +48,7 @@ export default function Home() {
 
       fetchLinks();
       setUrl("");
-      setExpiry("");
+      setExpiry(null);
     } catch (err) {
       console.error("Error creating link", err);
     }
@@ -110,7 +110,7 @@ export default function Home() {
 
         <DatePicker
           selected={expiry}
-          onChange={(date) => setExpiry(date)}
+          onChange={(date: Date | null) => setExpiry(date)}
           showTimeSelect
           dateFormat="Pp"
           placeholderText="Set expiry (optional)"
